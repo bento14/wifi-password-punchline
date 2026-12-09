@@ -6,7 +6,7 @@
 
 One line of comedy about Wi-Fi passwords for make.fun's Wi-Fi Password Punchline Sprint. `main.py` writes the joke to `/output/entry.txt` (one line, under 140 characters). The joke is original and self-contained — no network, no environment reads, no external files.
 
-The line turns on the password itself: the password *is* the outage report, so asking for it sounds like being told the Wi-Fi is down. "Our Wi-Fi password is 'NoInternet' — ask for it and you'll think the Wi-Fi is down."
+The line turns on the act of asking for the password itself: the password is "Incorrect", so the answer to "what's the password?" is simultaneously the password and the verdict on the question — always literally right, always useless. "Our Wi-Fi password is 'Incorrect' — ask me and I'll be right every time."
 
 ## Run it
 
