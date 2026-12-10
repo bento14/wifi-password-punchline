@@ -2,46 +2,43 @@
 """Wi-Fi Password Punchline Sprint — make.fun entry (v2).
 
 Writes one original one-line joke about Wi-Fi passwords to
-/output/entry.txt. The joke is fully determined by this file:
-nothing is read from the network, the environment, or disk.
+/output/entry.txt. The whole joke lives in this file: no network,
+no environment reads, no files on disk.
 
-v2 rework (copywriter method, 25 candidates + 5-pass edit):
-the v1 line turned on the password *sounding* like an outage
-report ("NoInternet"). The v2 line turns on the act of asking
-itself: the password is "Incorrect", so the answer to "what's
-the password?" is simultaneously the password and the verdict
-on the question — always literally right, always useless.
-Two-level turn instead of one, in fewer characters (71 vs 84).
+The v2 line came out of the copywriter method (25 candidates,
+5-pass edit). v1's password sounded like an outage report
+("NoInternet"); v2's password is "Incorrect", so the question
+"what's the password?" is answered by the password itself and
+by the verdict on the question at once — literally right every
+time, and completely useless. Two levels of turn in fewer
+characters than v1 (71 vs 84).
 """
 
 import os
 
-SETUP = "Our Wi-Fi password is 'Incorrect'"
-SNAP = "ask me and I'll be right every time."
+# The joke in two halves: the lead names the password, the kicker
+# makes the act of asking for it the punchline.
+LEAD = "Our Wi-Fi password is 'Incorrect'"
+KICKER = "ask me and I'll be right every time."
 
-JOKE = f"{SETUP} — {SNAP}"
-
-
-def render() -> str:
-    """Return the entry text, exactly as it goes in the file."""
-    return JOKE.strip()
+JOKE = f"{LEAD} — {KICKER}"
 
 
-def validate(text: str) -> str:
-    """Gate: UTF-8 text, 1 to 140 characters, not only whitespace."""
-    if not text or text.isspace():
+def build_entry() -> str:
+    """Assemble the entry line and enforce the 1-140 char gate."""
+    line = JOKE.strip()
+    if not line or line.isspace():
         raise ValueError("entry must not be empty or only whitespace")
-    if len(text) > 140:
-        raise ValueError(f"entry must be at most 140 characters, got {len(text)}")
-    text.encode("utf-8")
-    return text
+    if len(line) > 140:
+        raise ValueError(f"entry must be at most 140 characters, got {len(line)}")
+    line.encode("utf-8")
+    return line
 
 
 def main() -> None:
-    text = validate(render())
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(build_entry())
 
 
 if __name__ == "__main__":
